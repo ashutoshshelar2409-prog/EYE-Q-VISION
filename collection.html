@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Collection — EYE Q VISION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2745%27 fill=%27%230F1C3D%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2718%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="images/logo.png" alt="EYE Q VISION logo" class="brand-mark"> EYE Q VISION</a>
+    <nav class="nav-links">
+      <a href="collection.html">Collection</a>
+      <a href="index.html#why">About</a>
+      <a href="book.html">Book eye test</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="collection.html?fav=1" class="fav-nav-btn" aria-label="View favourites">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-6.9-4.35-9.4-8.28C.9 10.03 1.4 6.5 4.2 4.75c2.15-1.34 4.9-.9 6.4 1.1l.4.5c.5.66 1.6.66 2.1 0l.4-.5c1.5-2 4.25-2.44 6.4-1.1 2.8 1.75 3.3 5.28 1.6 7.97C18.9 16.65 12 21 12 21z"/></svg>
+      <span class="fav-badge" id="fav-count">0</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-nav">
+    <a href="collection.html">Collection</a>
+    <a href="index.html#why">About</a>
+    <a href="book.html">Book eye test</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="collection.html?fav=1">❤ My Favourites</a>
+  </div>
+</header>
+
+<section class="section-white" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="eyebrow">The collection</div>
+    <h2 style="margin-top:10px;">Eyewear, considered carefully.</h2>
+    <p style="color:var(--muted); max-width:460px; margin-top:10px;">Each piece is selected for craft, comfort and an honest fit. Filter by category, search by brand, or sort to your taste.</p>
+  </div>
+</section>
+
+<section class="section-white">
+  <div class="wrap">
+    <input type="text" id="search-input" class="filter-search" placeholder="Search frames, brands…">
+
+    <div class="filter-row">
+      <label style="font-size:13px; color:var(--muted);">Sort</label>
+      <select id="sort-select" class="filter-sort">
+        <option value="popularity">Popularity</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <div class="chip-row" id="chip-row"></div>
+
+    <div class="result-count" id="result-count"></div>
+    <div class="product-grid" id="collection-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="images/logo.png" alt="EYE Q VISION logo" class="brand-mark"> EYE Q VISION</div>
+        <p class="footer-tag">Precision Vision. Premium Style. A trusted optical destination in Saki Naka, Mumbai.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Explore</div>
+        <div class="footer-links">
+          <a href="collection.html">Collection</a>
+          <a href="index.html#why">About us</a>
+          <a href="book.html">Book eye test</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Visit</div>
+        <div class="footer-contact-item">📍 <span id="footer-address"></span></div>
+        <div class="footer-contact-item">📞 <span id="footer-phone"></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EYE Q VISION. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" id="wa-float" target="_blank" rel="noopener"></a>
+
+<script src="js/products.js"></script>
+<script src="js/sheet-sync.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Build category chips from CATEGORIES, plus a Favourites chip at the end
+  const chipRow = document.getElementById('chip-row');
+  if (chipRow) {
+    chipRow.innerHTML = CATEGORIES.map((cat, i) =>
+      `<button class="chip ${i === 0 ? 'active' : ''}" data-category="${cat}">${cat}</button>`
+    ).join('') + `<button class="chip" data-category="__favorites__">❤ Favourites</button>`;
+  }
+
+  productsReady.then(() => {
+    initCollectionControls();
+  });
+
+  const footerAddress = document.getElementById('footer-address');
+  const footerPhone = document.getElementById('footer-phone');
+  if (footerAddress) footerAddress.textContent = SHOP.address;
+  if (footerPhone) footerPhone.textContent = SHOP.phoneDisplay;
+</script>
+</body>
+</html>
