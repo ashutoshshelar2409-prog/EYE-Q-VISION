@@ -66,3 +66,5 @@ serverless function) — happy to help with that when you're ready.
   makes sense — the current `PRODUCTS` array maps directly onto that.
 - Want this wrapped as an Android app like Auralis? Capacitor can wrap
   this folder directly since it's already plain HTML/CSS/JS.
+
+### NEW FEACTURE ARE ONGOING
